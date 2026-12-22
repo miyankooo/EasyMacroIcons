@@ -1,5 +1,3 @@
-<img src="https://raw.githubusercontent.com/miyankooo/EasyMacroIcons/main/.github/icon.png" width="64" height="64" alt="">
-
 # Easy Macro Icons
 
 Give any macro any icon by its ID, even icons the macro window's own picker doesn't list.
