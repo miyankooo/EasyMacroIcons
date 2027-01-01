@@ -130,7 +130,7 @@ end
 -- A dialog in Blizzard's dialog chrome: DialogBorderTemplate, DialogHeaderTemplate with the title and
 -- UIPanelCloseButton 2 px in from the corner (Blizzard_Channels/Mainline/CreateChannelPopup.xml:72). Width is a
 -- multiple of 8 from 400 to 480. Add content top to bottom with AddText and AddField, then call Fit.
-local DIALOG_SIDE, DIALOG_TOP, SECTION_GAP = 20, 40, 24
+local DIALOG_SIDE, DIALOG_TOP, SECTION_GAP = 24, 40, 24
 local function CreateDialog(name, title, width, parent, position)
     local dialog = CreateFrame("Frame", name, parent or UIParent)
     dialog:SetSize(width, DIALOG_TOP + DIALOG_SIDE)
@@ -159,6 +159,7 @@ local function CreateDialog(name, title, width, parent, position)
         local line = CreateText(self, fontObject)
         line:SetWidth(self.contentWidth)
         line:SetWordWrap(true)
+        line:SetSpacing(4)
         line:SetText(text or "")
         local _, lineHeight = fontObject:GetFont()
         local height = math.ceil(math.max(line:GetStringHeight(), lineHeight))
@@ -181,7 +182,7 @@ local function CreateDialog(name, title, width, parent, position)
         return button
     end
 
-    -- 40 top, the content, a section break and the button row if there are buttons, 20 bottom, on the grid.
+    -- 40 top, the content, a section break and the button row if there are buttons, 24 bottom, on the grid.
     function dialog:Fit()
         local height = DIALOG_TOP + self.contentHeight + DIALOG_SIDE
         if #self.buttons > 0 then height = height + SECTION_GAP + 24 end
@@ -246,7 +247,7 @@ local function refreshGrid()
     if not query then
         hint:SetText("Type digits, or paste an icon link from Wowhead.")
     elseif query == "" then
-        hint:SetText(("Type part of an icon ID to filter %d icons, or paste an icon ID or Wowhead icon link."):format(#allIcons))
+        hint:SetText("Type part of an icon ID, or paste an icon ID or Wowhead icon link.")
     elseif #shown == 0 then
         hint:SetText("No listed icon matches. Okay still sets this ID.")
     else
