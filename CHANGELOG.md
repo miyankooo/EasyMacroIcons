@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/miyankooo/EasyMacroIcons/compare/v1.1.0...v1.1.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* the hint under the icon ID fits the window ([500a94b](https://github.com/miyankooo/EasyMacroIcons/commit/500a94b53a1bab82552c4e24982ccbfd55ef78d4))
+
 ## [1.1.0](https://github.com/miyankooo/EasyMacroIcons/compare/v1.0.0...v1.1.0) (2026-11-13)
 
 
